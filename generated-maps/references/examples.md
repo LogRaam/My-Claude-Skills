@@ -106,6 +106,14 @@ the chosen item's text ("Off", "Mature"). Changing the list's item type from a s
 display, English for the code) made the compiler list every read and write; one self-test looked items up with
 `IndexOf("Occasionally")` and would have returned -1, silently, for every one.
 
+**A predicate no map could show (10/12/2026).** A new feature needed "is this character the player's close
+kin". The model read the constants map and the facts map, found nothing, and wrote its own test; the commit message
+even said no shared kin test existed. A review found one in the glue (`IsCloseKin`, spouse, child, parent,
+sibling). The facts map indexes the readers of facts objects and pure rules; a static bool written in the glue was in
+no map at all. Fix: a predicate index in the inventory (every static bool over an engine type, privates included,
+grouped by the type judged), plus a line in the loop's first step. Its first run listed 298 predicates and showed
+the kin question answered at least five ways, `IsCloseKin` itself copied into three types.
+
 ## Fourth project: a series of programmed training videos (24/11/2026)
 
 Each episode is its own repository, copied from the previous one: a React/Remotion animation keyed to the words

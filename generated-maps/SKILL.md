@@ -34,7 +34,11 @@ model is the map's first reader, before it writes; the human reviewer is the sec
 Do these in this order. The order is the point.
 
 1. **Before writing:** open the map that answers your question (inventory: does this type exist? constants:
-   is there already a number for this? dependencies: am I adding an edge or a cycle?).
+   is there already a number for this? dependencies: am I adding an edge or a cycle?). **A yes-or-no question
+   about a domain object** (is X kin of Y, is this unit beside the player, may this one act) is a method, not a
+   type: look in the predicate index, by the type it judges, private helpers included. The type inventory does
+   not list methods, and a map of facts shows only the readers it was built for. No predicate index yet and the
+   project has a glue layer? That is the gap to close first (`references/generator-recipes.md`).
 2. **Make the change.**
 3. **Run the maps tests in plain (compare) mode first.** NOT update mode. If you regenerate first, every map
    compares against itself and passes, and the drift is never shown to anyone. This is the single most common

@@ -144,6 +144,21 @@ whitespace removed: `outstring` differs from `string`) and the longest run of id
 three or more is a call that can pass two arguments the wrong way round and still compile. Ratchet the count; the fix
 is a type the caller already has, or a facts object with named, init-only properties.
 
+## Predicate index by signature
+
+Every static method returning a boolean that takes a domain or engine type (a hero, a clan, a settlement, an
+order, a user), in the glue layer, PRIVATE ONES INCLUDED, grouped by the first such type it takes, each with its
+signature (`Owner.Name(Type a, Type b)`), its access and the first sentence of its doc comment. A section of the
+inventory is enough; it informs, it does not block.
+
+- Why privates: a second "is close kin" is written as a private helper beside the code that needs it, and the
+  first one usually is too. Listing only public members misses both.
+- Match the parameter type by its bare name (namespace and nullable mark stripped); keep the list of judged types
+  explicit in the generator, so a reader sees what is covered.
+- What it finds at once: the same question answered several times under different names (`IsCloseKin` in three
+  types, `IsBloodKinOfPlayer` in two). Report those as findings; merging them is the owner's call.
+- Blind spots for the header: instance methods, properties, lambdas, and a predicate over a plain id string.
+
 ## Rules index from test names
 
 Turn every test name into a sentence (`Refuses_gift_when_regard_below_friend` -> "Refuses gift when regard below
@@ -158,6 +173,7 @@ time is the best summary of what the release promises.
 | Event listeners, with which of an event's reasons each one names | a listener filtering on one reason out of several |
 | Registration / verb table, one column per place a feature must be declared | a feature declared in six places out of seven |
 | Shared state (statics, caches, singletons) | a value captured once and read forever after |
+| Predicates by the type they judge, privates included | the same yes-or-no question answered twice under two names |
 | Prompt / pipeline sections in order, with cache zone | a fact placed where its consumer cannot see it |
 | Gates: what opens an action vs what the executor demands | the two halves of one decision disagreeing |
 | Decisions outside the pure layer (fact vs bare number in the glue) | a threshold re-decided in the glue, drifting from its twin |
