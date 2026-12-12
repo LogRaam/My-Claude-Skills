@@ -61,6 +61,15 @@ should have run first: wire it in front of that step (a `prebuild`/`prerender` s
 build tool). Found by the crash, a failure costs a wasted run and names one item; found by the check, it lists
 all of them at once.
 
+**The earliest step is the tool that writes the code**, when the model edits through one (an edit helper used
+for every change). A suite check finds the mistake after it is written, and only the shapes it can see; the tool
+can refuse the edit itself, with the reason, before anything lands. Measured: a doc comment slid onto the wrong
+member twice, each time when a new member was inserted between a comment and its declaration. The edit helper now
+refuses that insertion (an explicit flag lets an intended one through), and a ratchet in the suite counts members
+left with two stacked summaries (145 on its first run), which also catches edits made by hand or by another tool.
+Keep both: the ratchet is blind when the newcomer had no doc of its own (one summary is left, on the wrong
+member), and only the tool's refusal covers that case.
+
 ## Informing vs blocking
 
 **Informing maps** (inventory, dependencies, rules index, constants, project lenses): fail, read, regenerate,
