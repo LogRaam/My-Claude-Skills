@@ -180,6 +180,9 @@ Generator requirements:
   every on-screen string): the map's blind spots become the check's, silently. For each source the header
   claims, plant one example and check it appears; when you find a path the generator misses (a list of labels
   rendered by a loop, a string placed straight in the markup), either read it or name it in the blind spots.
+  When the language has two spellings for the same construct (`new T { }` and `new() { }`, `x.Y` and `x?.Y`),
+  plant both: a map of the facts each rule reads parsed only `new T { }` and missed 24 rules built with
+  `new() { }`, while showing 902 others and nothing that looked absent.
 - **Text kept in data is the usual blind spot.** Labels held in an array or a tuple inside a function body or a
   prop (the steps of a sequence, the rows of a card) reach the screen without ever being a literal next to the
   markup. A generator that reads attributes and markup text misses them, and the scope check scanning its list
