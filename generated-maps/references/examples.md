@@ -114,6 +114,24 @@ no map at all. Fix: a predicate index in the inventory (every static bool over a
 grouped by the type judged), plus a line in the loop's first step. Its first run listed 298 predicates and showed
 the kin question answered at least five ways, `IsCloseKin` itself copied into three types.
 
+## Same first project, 15/12/2026: three generator faults in one day
+
+Met while building three small features; each was a generator fault, not a code fault.
+- **A third spelling.** The facts map read member accesses (`h.IsPrisoner`, `h?.IsPrisoner`) and target-typed
+  objects, but not property patterns (`h is not { IsPrisoner: true }`). Rewriting one form into the other took the
+  fact's readers from 93 to 91 with no read removed; the commit noted the drop as a blind spot and moved on. Reading
+  subpatterns (owner from the tested expression, a switch arm, or the enclosing property when nested) brought it to
+  98, `Hero.IsAlive` from 36 to 54, `Hero.IsLord` from 38 to 46: reads invisible since the map began. One planted
+  example per shape (`not`, nested, extended `{Clan.Kingdom: null}`, a switch arm with a relational subpattern).
+- **A false positive at a wall.** The inline-regard check is held at zero. `RelationshipsBuilder.Build(x).IndexOf(y)
+  >= 0` matched because the builder's NAME holds "Relation"; the right code was rewritten with `Contains` to get past
+  it. The detector now lets a fact overrule the name (IndexOf, CompareTo, Count give a position, a count or an order),
+  with planted tests both ways.
+- **A role read from one call.** The prompt-pipelines map excluded every loader member that called `ReadFile` from
+  the doors out. A definition loaded on first ask then showed "(no reader found)" for every station file; the first fix
+  was to move the read into a private member, which pleased the map but was luck. The map now calls the loader the
+  member that returns void and reads files, and a file with no reader is a red test.
+
 ## Fourth project: a series of programmed training videos (24/11/2026)
 
 Each episode is its own repository, copied from the previous one: a React/Remotion animation keyed to the words

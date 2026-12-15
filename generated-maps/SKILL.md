@@ -182,7 +182,12 @@ Generator requirements:
   rendered by a loop, a string placed straight in the markup), either read it or name it in the blind spots.
   When the language has two spellings for the same construct (`new T { }` and `new() { }`, `x.Y` and `x?.Y`),
   plant both: a map of the facts each rule reads parsed only `new T { }` and missed 24 rules built with
-  `new() { }`, while showing 902 others and nothing that looked absent.
+  `new() { }`, while showing 902 others and nothing that looked absent. A third spelling came later: a property
+  pattern (`h is not { IsPrisoner: true }` for `!h.IsPrisoner`) holds no member access at all.
+- **A count that drops when no read was removed is a blind spot, not a simplification.** When a map's count goes down,
+  ask of the diff: did I remove a use, or only change its form? Rewriting `!h.IsPrisoner` as a pattern took the fact's
+  readers from 93 to 91 with no read gone, and the drift looked like an ordinary small move. Once the generator read
+  patterns, the same fact showed 98: seven readers had been missing all along, under the form nobody planted.
 - **Text kept in data is the usual blind spot.** Labels held in an array or a tuple inside a function body or a
   prop (the steps of a sequence, the rows of a card) reach the screen without ever being a literal next to the
   markup. A generator that reads attributes and markup text misses them, and the scope check scanning its list
@@ -239,6 +244,15 @@ Watch for two kinds of failure in the maps themselves, and report them when they
   of "3 seconds" and the `3` of "3 people"). "The same expression SHAPE appears in several places" (variables
   replaced by `_`: `max(120, 0.1 * _)`) is almost always one concept. List the strong signal first, the weak one
   after, and label the weak section as needing judgement. Recipe in `references/generator-recipes.md`.
+- **At a wall, a false positive rewrites good code.** A check held at zero cannot be passed by regeneration, so a
+  detector that misreads a name forces the code to change instead (`Builder(x).IndexOf(y) >= 0` counted as a regard
+  threshold because the builder's name held "Relation"; the code was rewritten with `Contains` to get past it). Fix the
+  detector, with a fact that overrules the name (a call that gives a position, a count or an order is never a point on
+  the scale), and plant the false positive beside a true one so the fix cannot blind it.
+- **Classify a role by its shape, not by one call it makes.** A map took any member of a loader that called the file
+  read for the loader itself, never a door out; when a definition began loading on first ask, its file showed "no
+  reader found" though three readers used it. The loader is the member that FILLS (reads, returns nothing); one that
+  returns what it read is a door, lazy or not. And make "no reader found" red: it is dead shipped text or a blind map.
 - **A map that mixes detection modes labels EVERY line with the mode that produced it** (`(fact)` / `(name)`),
   so a reader knows what to trust.
 - **When a map is blind, decide why.** If the CODE is implicit (a human reader would have to guess too), change
