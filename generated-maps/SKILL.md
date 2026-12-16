@@ -244,6 +244,12 @@ Watch for two kinds of failure in the maps themselves, and report them when they
   of "3 seconds" and the `3` of "3 people"). "The same expression SHAPE appears in several places" (variables
   replaced by `_`: `max(120, 0.1 * _)`) is almost always one concept. List the strong signal first, the weak one
   after, and label the weak section as needing judgement. Recipe in `references/generator-recipes.md`.
+- **A fact read everywhere answers nothing.** A map of facts ("who reads `Hero.MapFaction`") works for a rare fact and turns
+  to noise for a common one: before adding "is this the player's own side?" to a quest gate, the 98th reader of the
+  hero's faction told nothing about whether that question was already asked somewhere; only the predicate index (by
+  the question, private helpers included) settled it. When a fact has more readers than anyone will scan (a few
+  dozen), list them under the QUESTION each one asks of it (own side, at war, same realm as the giver), not as one
+  row, or point the reader to the predicate index for that fact.
 - **At a wall, a false positive rewrites good code.** A check held at zero cannot be passed by regeneration, so a
   detector that misreads a name forces the code to change instead (`Builder(x).IndexOf(y) >= 0` counted as a regard
   threshold because the builder's name held "Relation"; the code was rewritten with `Contains` to get past it). Fix the
